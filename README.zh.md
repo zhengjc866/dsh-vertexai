@@ -64,6 +64,18 @@
 
 ## 构建与安装到 DSH
 
+### 方式 A：让 AI Agent 自动安装（推荐）
+
+将以下指令直接发给任意具备终端/代码能力的 AI Agent（如 DeepSeek Harness、Claude Code、Codex、Cursor 等）：
+
+```text
+请按照 https://raw.githubusercontent.com/zhengjc866/dsh-vertexai/main/AGENT_INSTALL.md 的说明，自动克隆、编译测试并安装 dsh-vertex 到我的 DeepSeek Harness（默认 desktop）profile 中，验证产物后再指引我完成配置。
+```
+
+完整步骤、检查清单与排错规范见 [AGENT_INSTALL.md](AGENT_INSTALL.md)。
+
+### 方式 B：手动构建与安装
+
 在仓库根目录构建并打包：
 
 ```bash
@@ -168,6 +180,7 @@ dsh plugin --profile desktop add ./dsh-vertex-0.1.6.tgz
 ├── test/
 │   └── dsh-vertex.test.mjs      # 单元与端到端集成测试（node:test）
 ├── cordis.patch.yml
+├── AGENT_INSTALL.md             # AI Agent 自动安装与校验指南
 ├── package.json
 ├── tsconfig.json
 ├── tsconfig.build.json

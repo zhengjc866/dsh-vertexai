@@ -64,6 +64,18 @@ You can also add custom Gemini models, Model Garden publisher IDs (`<publisher>/
 
 ## Installation (DSH Desktop / CLI)
 
+### Option A — Install Automatically with an AI Agent
+
+Send this prompt to any AI coding agent (DeepSeek Harness, Claude Code, Codex, Cursor, etc.):
+
+```text
+Follow https://raw.githubusercontent.com/zhengjc866/dsh-vertexai/main/AGENT_INSTALL.md to clone, build, test, and install dsh-vertex into my DeepSeek Harness profile (default: desktop).
+```
+
+See [AGENT_INSTALL.md](AGENT_INSTALL.md) for the complete machine-actionable installation, verification, and troubleshooting runbook.
+
+### Option B — Manual Build & Install
+
 Build and pack from the repository root:
 
 ```bash
@@ -168,6 +180,7 @@ All settings are defined with `@deepseek-ai/schemastery` `.volatile()` fields in
 ├── test/
 │   └── dsh-vertex.test.mjs      # Unit & integration tests (node:test)
 ├── cordis.patch.yml             # DSH bundle patch entry
+├── AGENT_INSTALL.md             # AI agent auto-installation & verification runbook
 ├── package.json
 ├── tsconfig.json
 ├── tsconfig.build.json
