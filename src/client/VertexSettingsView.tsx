@@ -1047,7 +1047,7 @@ export function VertexSettingsView({ lang }: VertexSettingsViewProps) {
                     const activeEfforts: VertexReasoningEffort[] =
                       model.reasoningEfforts && model.reasoningEfforts.length > 0
                         ? model.reasoningEfforts
-                        : (defaultProfile?.efforts ?? ['low', 'medium', 'high']);
+                        : (defaultProfile?.efforts ?? ['off', 'low', 'medium', 'high']);
 
                     const toggleEffort = (level: VertexReasoningEffort, checked: boolean) => {
                       const order: readonly VertexReasoningEffort[] = [...VERTEX_SELECTABLE_THINKING_LEVELS, 'max'];
@@ -1213,6 +1213,7 @@ export function VertexSettingsView({ lang }: VertexSettingsViewProps) {
                   matchedModel?.reasoningEfforts && matchedModel.reasoningEfforts.length > 0
                     ? matchedModel.reasoningEfforts
                     : (getDefaultModelThinkingProfile(draft.chatImageModelId, matchedModel)?.efforts ?? [
+                        'off',
                         'minimal',
                         'low',
                         'medium',

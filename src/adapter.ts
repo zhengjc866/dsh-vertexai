@@ -62,7 +62,11 @@ export interface VertexAdapterDeps {
 }
 
 const EFFORT_LABELS: Record<VertexReasoningEffort, { name: string; description: string }> = {
-  off: { name: 'Off', description: 'Disable thinking / reasoning tokens' },
+  off: {
+    name: 'Off',
+    description:
+      'Disable thinking where supported; suppresses thought summaries and uses lowest allowed level on thinking-required models',
+  },
   minimal: { name: 'Minimal', description: 'Minimal thinking budget for low latency' },
   low: { name: 'Low', description: 'Light reasoning for routine tasks' },
   medium: { name: 'Medium', description: 'Balanced reasoning depth and speed' },

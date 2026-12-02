@@ -44,18 +44,20 @@
 
 | ID | Display Name | Protocol | Context / Max Output | Notes |
 | --- | --- | --- | --- | --- |
-| `gemini-4-carbon` | Gemini 4 Carbon | `auto` (Interactions) | `1,048,576` / `131,072` | Flagship reasoning & coding (`low` / `medium` / `high`; default `medium`) |
-| `gemini-4-argon` | Gemini 4 Argon | `auto` (Interactions) | `1,048,576` / `131,072` | Enterprise deep-work model (`low` / `medium` / `high`; default `medium`) |
-| `gemini-4-hydrogen` | Gemini 4 Hydrogen | `auto` (Interactions) | `1,048,576` / `65,536` | High-speed agentic model (`low` / `medium` / `high` / `xhigh`; default `high`) |
-| `gemini-4-neon` | Gemini 4 Neon | `auto` (Interactions) | `1,048,576` / `65,536` | Balanced coding, reasoning & agent model (`low` / `medium` / `high` / `xhigh`; default `high`) |
-| `gemini-3.8-flash` | Gemini 3.8 Flash | `auto` (Interactions) | `1,048,576` / `65,536` | SWE & agent workhorse (`low` / `medium` / `high`; default `medium`) |
-| `gemini-3.1-pro-preview` | Gemini 3.1 Pro Preview | `auto` | `1,048,576` / `65,536` | 1M-context complex reasoning preview (`low` / `medium` / `high`; default `high`, `global` endpoint) |
-| `gemini-3.1-flash-lite` | Gemini 3.1 Flash-Lite | `auto` | `1,048,576` / `65,536` | Low-latency cost-efficient model (`minimal` / `low` / `medium` / `high`; default `minimal`) |
-| `gemini-nano-banana-2.1` | Gemini Nano Banana 2.1 (Image) | `generate-content` | `131,072` / `32,768` | Native GA multimodal image generation & editing (`minimal` / `medium` / `high`; default `medium`, `1K`/`2K`/`4K`, up to 14 refs, `isImageModel: true`) |
-| `gemini-3-pro-image` | Gemini 3 Pro Image (Nano Banana Pro) | `generate-content` | `131,072` / `32,768` | Flagship reasoning studio image generation & editing (`high`; up to `4K`, `isImageModel: true`) |
-| `gemini-3.1-flash-lite-image` | Gemini 3.1 Flash-Lite Image | `generate-content` | `131,072` / `32,768` | Fast, cost-efficient native image generation & editing (`minimal` / `high`; default `minimal`, `isImageModel: true`) |
+| `gemini-4-carbon` | Gemini 4 Carbon | `auto` (Interactions) | `1,048,576` / `131,072` | Flagship reasoning & coding (`off` / `low` / `medium` / `high`; default `medium`) |
+| `gemini-4-argon` | Gemini 4 Argon | `auto` (Interactions) | `1,048,576` / `131,072` | Enterprise deep-work model (`off` / `low` / `medium` / `high`; default `medium`) |
+| `gemini-4-hydrogen` | Gemini 4 Hydrogen | `auto` (Interactions) | `1,048,576` / `65,536` | High-speed agentic model (`off` / `low` / `medium` / `high` / `xhigh`; default `high`) |
+| `gemini-4-neon` | Gemini 4 Neon | `auto` (Interactions) | `1,048,576` / `65,536` | Balanced coding, reasoning & agent model (`off` / `low` / `medium` / `high` / `xhigh`; default `high`) |
+| `gemini-3.8-flash` | Gemini 3.8 Flash | `auto` (Interactions) | `1,048,576` / `65,536` | SWE & agent workhorse (`off` / `low` / `medium` / `high`; default `medium`) |
+| `gemini-3.1-pro-preview` | Gemini 3.1 Pro Preview | `auto` | `1,048,576` / `65,536` | 1M-context complex reasoning preview (`off` / `low` / `medium` / `high`; default `high`, `global` endpoint) |
+| `gemini-3.1-flash-lite` | Gemini 3.1 Flash-Lite | `auto` | `1,048,576` / `65,536` | Low-latency cost-efficient model (`off` / `minimal` / `low` / `medium` / `high`; default `minimal`) |
+| `gemini-nano-banana-2.1` | Gemini Nano Banana 2.1 (Image) | `generate-content` | `131,072` / `32,768` | Native GA multimodal image generation & editing (`off` / `minimal` / `medium` / `high`; default `medium`, `1K`/`2K`/`4K`, up to 14 refs, `isImageModel: true`) |
+| `gemini-3-pro-image` | Gemini 3 Pro Image (Nano Banana Pro) | `generate-content` | `131,072` / `32,768` | Flagship reasoning studio image generation & editing (`off` / `high`; default `high`, up to `4K`, `isImageModel: true`) |
+| `gemini-3.1-flash-lite-image` | Gemini 3.1 Flash-Lite Image | `generate-content` | `131,072` / `32,768` | Fast, cost-efficient native image generation & editing (`off` / `minimal` / `high`; default `minimal`, `isImageModel: true`) |
 | `deep-research-preview-04-2026` | Gemini Deep Research (Agent) | `interactions` | `1,048,576` / `65,536` | Managed agent (`isAgent: true`, `background: true`, `store: true`) |
 | `deep-research-max-preview-04-2026` | Gemini Deep Research Max (Agent) | `interactions` | `1,048,576` / `65,536` | Maximum-depth research agent (`isAgent: true`, `background: true`, `store: true`) |
+
+> **Thinking `"off"` Behavior**: Selecting `off` always sets `includeThoughts: false` / `thinking_summaries: "none"`, disables thinking where Vertex AI supports zero-thinking (`gemini-2.5-flash` / `flash-lite` via `thinkingBudget: 0`, OpenAI MaaS by omitting `reasoning_effort`, and `0` thought tokens on `gemini-3.1-flash-lite` / `gemini-4-carbon` / `gemini-4-argon` / `gemini-nano-banana-2.1` at their lowest supported level), and explicitly clamps `thinking_level` / `thinkingLevel` to the lowest Vertex-accepted level on thinking-required Gemini 3/4 models so requests never HTTP 400 or fall back to server-default `high`.
 
 You can also add custom Gemini models, Model Garden publisher IDs (`<publisher>/<model>`), or deployed Vertex Reasoning Engine / Agent resources (`agent:<id>` or `isAgent: true`). Existing installations can switch to the latest defaults with one click via **Reset to Latest Presets → Save**.
 
@@ -135,7 +137,7 @@ All settings are defined with `@deepseek-ai/schemastery` `.volatile()` fields in
 | `chatImage.modelId` | `"gemini-nano-banana-2.1"` | Default Vertex image model used by chat image calls & studio defaults. |
 | `chatImage.aspectRatio` | `"auto"` | Default aspect ratio for chat image generation (`"auto"`, `"1:1"`, `"16:9"`, etc.). |
 | `chatImage.imageSize` | `"1K"` | Default resolution tier for chat image generation (`"auto"`, `"1K"`, `"2K"`, `"4K"`). |
-| `chatImage.reasoningEffort` | `"medium"` | Thinking depth for chat image generation (`"minimal"`, `"low"`, `"medium"`, `"high"`). |
+| `chatImage.reasoningEffort` | `"medium"` | Thinking depth for chat image generation (`"off"`, `"minimal"`, `"low"`, `"medium"`, `"high"`). |
 | `chatImage.registerSkill` | `true` | Register the built-in `vertex-image-generation` skill into `ctx.skills` (supports `/vertex-image-generation`). |
 | `safetySettings` | `{ ...: "DEFAULT" }` | Per-category harm thresholds (`harassment`, `hateSpeech`, `sexuallyExplicit`, `dangerousContent`, `civicIntegrity`): `DEFAULT`, `OFF`, `BLOCK_NONE`, `BLOCK_ONLY_HIGH`, `BLOCK_MEDIUM_AND_ABOVE`, `BLOCK_LOW_AND_ABOVE`. Sent as `safetySettings` on GenerateContent/Image and lowercase `safety_settings` (`type` + `threshold`) on Interactions API. |
 | `proxy.enabled` | `true` | Enable isolated per-plugin proxy routing when a proxy URL or env proxy is resolved. |

@@ -355,15 +355,9 @@ function resolveThinkingLevelEnum(
 function resolveInteractionsThinkingLevel(
   effort: VertexReasoningEffort,
   modelId: string,
-  isSessionTitle = false,
 ): CanonicalWireThinkingLevel | undefined {
-  const lower = modelId.toLowerCase();
-  const major = getGeminiMajorVersion(lower);
-  const isG4 = major !== undefined && major >= 4;
-  if (effort === 'off') {
-    const requiresLowForTitle =
-      isG4 || lower.includes('gemini-3.8-flash') || lower.includes('gemini-3.1-pro');
-    return requiresLowForTitle && isSessionTitle ? 'low' : undefined;
+  if (effort === 'off' && !usesThinkingLevelConfig(modelId)) {
+    return undefined;
   }
   return clampOfficialThinkingLevel(effort, modelId);
 }
@@ -998,13 +992,12 @@ export function buildInteractionsPayload(
   if (options.temperature !== undefined && !isNanoBanana) generationConfig.temperature = options.temperature;
   if (options.stop && options.stop.length > 0) generationConfig.stop_sequences = options.stop;
   if (effort !== undefined) {
-    const level = resolveInteractionsThinkingLevel(effort, options.model, options.purpose === 'session-title');
+    const level = resolveInteractionsThinkingLevel(effort, options.model);
     if (level !== undefined) {
       generationConfig.thinking_level = level;
-      generationConfig.thinking_summaries = config.interactions.thinkingSummaries ? 'auto' : 'none';
-    } else {
-      generationConfig.thinking_summaries = 'none';
     }
+    generationConfig.thinking_summaries =
+      effort === 'off' ? 'none' : config.interactions.thinkingSummaries ? 'auto' : 'none';
   }
   if (isImageModel) {
     const imgCfg = resolveEffectiveImageConfig(modelConfig);

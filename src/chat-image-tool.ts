@@ -329,7 +329,7 @@ export function createVertexChatImageTool(deps: VertexImageServiceDeps): ToolDef
       },
       reasoningEffort: {
         type: 'string',
-        enum: ['minimal', 'low', 'medium', 'high'] as const,
+        enum: ['off', 'minimal', 'low', 'medium', 'high'] as const,
         description: 'Optional thinking depth override for image generation models.',
       },
       referenceImageIds: {

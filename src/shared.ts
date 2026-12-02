@@ -180,7 +180,7 @@ export interface VertexChatImageConfig {
   aspectRatio?: string;
   /** Default resolution tier used when chatting ("auto", "1K", "2K", "4K"). */
   imageSize?: string;
-  /** Default thinking depth for image generation models ("minimal" | "low" | "medium" | "high"). */
+  /** Default thinking depth for image generation models ("off" | "minimal" | "low" | "medium" | "high"). */
   reasoningEffort?: VertexReasoningEffort;
   /** Register the built-in `vertex-image-generation` skill in DSH `ctx.skills` (default true). */
   registerSkill?: boolean;
@@ -353,7 +353,7 @@ export const DEFAULT_VERTEX_MODELS: readonly VertexModelConfig[] = [
     maxTokens: 131072,
     input: ['text', 'image'],
     reasoning: true,
-    reasoningEfforts: ['low', 'medium', 'high'],
+    reasoningEfforts: ['off', 'low', 'medium', 'high'],
     defaultReasoningEffort: 'medium',
   },
   {
@@ -364,7 +364,7 @@ export const DEFAULT_VERTEX_MODELS: readonly VertexModelConfig[] = [
     maxTokens: 131072,
     input: ['text', 'image'],
     reasoning: true,
-    reasoningEfforts: ['low', 'medium', 'high'],
+    reasoningEfforts: ['off', 'low', 'medium', 'high'],
     defaultReasoningEffort: 'medium',
   },
   {
@@ -375,7 +375,7 @@ export const DEFAULT_VERTEX_MODELS: readonly VertexModelConfig[] = [
     maxTokens: 65536,
     input: ['text', 'image'],
     reasoning: true,
-    reasoningEfforts: ['low', 'medium', 'high', 'xhigh'],
+    reasoningEfforts: ['off', 'low', 'medium', 'high', 'xhigh'],
     defaultReasoningEffort: 'high',
   },
   {
@@ -386,7 +386,7 @@ export const DEFAULT_VERTEX_MODELS: readonly VertexModelConfig[] = [
     maxTokens: 65536,
     input: ['text', 'image'],
     reasoning: true,
-    reasoningEfforts: ['low', 'medium', 'high', 'xhigh'],
+    reasoningEfforts: ['off', 'low', 'medium', 'high', 'xhigh'],
     defaultReasoningEffort: 'high',
   },
   {
@@ -397,7 +397,7 @@ export const DEFAULT_VERTEX_MODELS: readonly VertexModelConfig[] = [
     maxTokens: 65536,
     input: ['text', 'image'],
     reasoning: true,
-    reasoningEfforts: ['low', 'medium', 'high'],
+    reasoningEfforts: ['off', 'low', 'medium', 'high'],
     defaultReasoningEffort: 'medium',
   },
   {
@@ -408,7 +408,7 @@ export const DEFAULT_VERTEX_MODELS: readonly VertexModelConfig[] = [
     maxTokens: 65536,
     input: ['text', 'image'],
     reasoning: true,
-    reasoningEfforts: ['low', 'medium', 'high'],
+    reasoningEfforts: ['off', 'low', 'medium', 'high'],
     defaultReasoningEffort: 'high',
   },
   {
@@ -419,7 +419,7 @@ export const DEFAULT_VERTEX_MODELS: readonly VertexModelConfig[] = [
     maxTokens: 65536,
     input: ['text', 'image'],
     reasoning: true,
-    reasoningEfforts: ['minimal', 'low', 'medium', 'high'],
+    reasoningEfforts: ['off', 'minimal', 'low', 'medium', 'high'],
     defaultReasoningEffort: 'minimal',
   },
   {
@@ -432,7 +432,7 @@ export const DEFAULT_VERTEX_MODELS: readonly VertexModelConfig[] = [
     maxTokens: 32768,
     input: ['text', 'image'],
     reasoning: true,
-    reasoningEfforts: ['minimal', 'medium', 'high'],
+    reasoningEfforts: ['off', 'minimal', 'medium', 'high'],
     defaultReasoningEffort: 'medium',
   },
   {
@@ -445,7 +445,7 @@ export const DEFAULT_VERTEX_MODELS: readonly VertexModelConfig[] = [
     maxTokens: 32768,
     input: ['text', 'image'],
     reasoning: true,
-    reasoningEfforts: ['high'],
+    reasoningEfforts: ['off', 'high'],
     defaultReasoningEffort: 'high',
   },
   {
@@ -458,7 +458,7 @@ export const DEFAULT_VERTEX_MODELS: readonly VertexModelConfig[] = [
     maxTokens: 32768,
     input: ['text', 'image'],
     reasoning: true,
-    reasoningEfforts: ['minimal', 'high'],
+    reasoningEfforts: ['off', 'minimal', 'high'],
     defaultReasoningEffort: 'minimal',
   },
   {
@@ -539,13 +539,13 @@ export function getDefaultModelThinkingProfile(
   }
 
   if (lower.includes('gemini-nano-banana')) {
-    return { efforts: ['minimal', 'medium', 'high'], defaultEffort: 'medium' };
+    return { efforts: ['off', 'minimal', 'medium', 'high'], defaultEffort: 'medium' };
   }
   if (lower.includes('gemini-3-pro-image')) {
-    return { efforts: ['high'], defaultEffort: 'high' };
+    return { efforts: ['off', 'high'], defaultEffort: 'high' };
   }
   if (lower.includes('gemini-3.1-flash-lite-image') || lower.includes('gemini-3.1-flash-image')) {
-    return { efforts: ['minimal', 'high'], defaultEffort: 'minimal' };
+    return { efforts: ['off', 'minimal', 'high'], defaultEffort: 'minimal' };
   }
 
   const geminiMatch = lower.match(/(?:^|\/)gemini(?:-live)?-(\d+)/);
@@ -553,31 +553,31 @@ export function getDefaultModelThinkingProfile(
 
   if (geminiMajor !== undefined && geminiMajor >= 4) {
     if (lower.includes('hydrogen') || lower.includes('neon')) {
-      return { efforts: ['low', 'medium', 'high', 'xhigh'], defaultEffort: 'high' };
+      return { efforts: ['off', 'low', 'medium', 'high', 'xhigh'], defaultEffort: 'high' };
     }
-    return { efforts: ['low', 'medium', 'high'], defaultEffort: 'medium' };
+    return { efforts: ['off', 'low', 'medium', 'high'], defaultEffort: 'medium' };
   }
 
   if (lower.includes('gemini-3.8-flash')) {
-    return { efforts: ['low', 'medium', 'high'], defaultEffort: 'medium' };
+    return { efforts: ['off', 'low', 'medium', 'high'], defaultEffort: 'medium' };
   }
   if (lower.includes('gemini-3.1-pro')) {
-    return { efforts: ['low', 'medium', 'high'], defaultEffort: 'high' };
+    return { efforts: ['off', 'low', 'medium', 'high'], defaultEffort: 'high' };
   }
   if (lower.includes('gemini-3.1-flash-lite') || lower.includes('gemini-3.5-flash-lite')) {
-    return { efforts: ['minimal', 'low', 'medium', 'high'], defaultEffort: 'minimal' };
+    return { efforts: ['off', 'minimal', 'low', 'medium', 'high'], defaultEffort: 'minimal' };
   }
   if (lower.includes('gemini-3.6-flash')) {
-    return { efforts: ['minimal', 'low', 'medium', 'high'], defaultEffort: 'medium' };
+    return { efforts: ['off', 'minimal', 'low', 'medium', 'high'], defaultEffort: 'medium' };
   }
   if (lower.includes('gemini-3-pro')) {
-    return { efforts: ['low', 'high'], defaultEffort: 'high' };
+    return { efforts: ['off', 'low', 'high'], defaultEffort: 'high' };
   }
   if (geminiMajor === 3 || lower.includes('gemini-robotics-er-2')) {
-    return { efforts: ['minimal', 'low', 'medium', 'high'], defaultEffort: 'high' };
+    return { efforts: ['off', 'minimal', 'low', 'medium', 'high'], defaultEffort: 'high' };
   }
   if (lower.includes('gemini-2.5-pro')) {
-    return { efforts: ['low', 'medium', 'high'], defaultEffort: 'high' };
+    return { efforts: ['off', 'low', 'medium', 'high'], defaultEffort: 'high' };
   }
   if (lower.includes('gemini-2.5-flash-lite')) {
     return { efforts: ['off', 'low', 'medium', 'high'], defaultEffort: 'off' };

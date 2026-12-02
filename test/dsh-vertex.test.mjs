@@ -721,6 +721,60 @@ test('endpoint resolution and request conversion preserve Agent calls, MaaS tool
   const proImgMin = withModel('gemini-3-pro-image', { reasoningEffort: 'minimal' });
   assert.equal(buildGenerateContentPayload(proImgMin, { ...prep, messages: proImgMin.messages }, cfg).generationConfig.thinkingConfig.thinkingLevel, 'HIGH');
 
+  // `'off'` effort never omits `thinking_level` on Gemini 3/4 (which would fall back to server-default high),
+  // suppresses thought summaries / thoughts, and uses lowest valid wire setting across all model families
+  const offCfg = resolvePluginConfig({
+    project: 'p1',
+    location: 'global',
+    interactions: { thinkingSummaries: true },
+  });
+  for (const lowOffModel of ['gemini-4-neon', 'gemini-4-carbon', 'gemini-3.8-flash', 'gemini-3.1-pro-preview']) {
+    const offOpts = withModel(lowOffModel, { reasoningEffort: 'off' });
+    const offPrep = { ...prep, messages: offOpts.messages };
+    const offInt = buildInteractionsPayload(offOpts, offPrep, offCfg);
+    assert.equal(offInt.generation_config.thinking_level, 'low');
+    assert.equal(offInt.generation_config.thinking_summaries, 'none');
+  }
+  const liteOffOpts = withModel('gemini-3.1-flash-lite', { reasoningEffort: 'off' });
+  const liteOffPrep = { ...prep, messages: liteOffOpts.messages };
+  const liteOffInt = buildInteractionsPayload(liteOffOpts, liteOffPrep, offCfg);
+  assert.equal(liteOffInt.generation_config.thinking_level, 'minimal');
+  assert.equal(liteOffInt.generation_config.thinking_summaries, 'none');
+
+  const g25OffOpts = withModel('gemini-2.5-flash', { reasoningEffort: 'off' });
+  const g25OffPrep = { ...prep, messages: g25OffOpts.messages };
+  const g25OffInt = buildInteractionsPayload(g25OffOpts, g25OffPrep, offCfg);
+  assert.equal(g25OffInt.generation_config.thinking_level, undefined);
+  assert.equal(g25OffInt.generation_config.thinking_summaries, 'none');
+
+  for (const gcLowOffModel of ['gemini-4-neon', 'gemini-3.8-flash']) {
+    const offOpts = withModel(gcLowOffModel, { reasoningEffort: 'off' });
+    const offGc = buildGenerateContentPayload(offOpts, { ...prep, messages: offOpts.messages }, offCfg);
+    assert.deepEqual(offGc.generationConfig.thinkingConfig, { includeThoughts: false, thinkingLevel: 'LOW' });
+  }
+  for (const gcMinOffModel of ['gemini-3.1-flash-lite', 'gemini-nano-banana-2.1']) {
+    const offOpts = withModel(gcMinOffModel, { reasoningEffort: 'off' });
+    const offGc = buildGenerateContentPayload(offOpts, { ...prep, messages: offOpts.messages }, offCfg);
+    assert.deepEqual(offGc.generationConfig.thinkingConfig, { includeThoughts: false, thinkingLevel: 'MINIMAL' });
+  }
+  const proImgOffOpts = withModel('gemini-3-pro-image', { reasoningEffort: 'off' });
+  assert.deepEqual(
+    buildGenerateContentPayload(proImgOffOpts, { ...prep, messages: proImgOffOpts.messages }, offCfg).generationConfig.thinkingConfig,
+    { includeThoughts: false, thinkingLevel: 'HIGH' },
+  );
+  assert.deepEqual(
+    buildGenerateContentPayload(g25OffOpts, g25OffPrep, offCfg).generationConfig.thinkingConfig,
+    { includeThoughts: false, thinkingBudget: 0 },
+  );
+  const g25ProOffOpts = withModel('gemini-2.5-pro', { reasoningEffort: 'off' });
+  assert.deepEqual(
+    buildGenerateContentPayload(g25ProOffOpts, { ...prep, messages: g25ProOffOpts.messages }, offCfg).generationConfig.thinkingConfig,
+    { includeThoughts: false, thinkingBudget: 128 },
+  );
+  const maasOffOpts = withModel('deepseek-ai/deepseek-v4.1-flash-maas', { reasoningEffort: 'off' });
+  const maasOffBody = buildOpenAICompatPayload(maasOffOpts, { ...prep, messages: maasOffOpts.messages }, offCfg);
+  assert.equal(maasOffBody.reasoning_effort, undefined);
+
   // Legacy model still uses `turn_list` by default
   const legacyOpts = withModel('gemini-3.1-pro-preview');
   const legacyTurnsBody = buildInteractionsPayload(
@@ -1189,41 +1243,41 @@ test('host plugin lifecycle registers adapter, fenced HTTP routes, usage trackin
   const resolvedCarbon = await registeredAdapter.resolveModel('vertexai', 'gemini-4-carbon');
   assert.deepEqual(
     resolvedCarbon.reasoning?.efforts.map((e) => e.id),
-    ['low', 'medium', 'high'],
+    ['off', 'low', 'medium', 'high'],
   );
   const resolvedHydrogen = await registeredAdapter.resolveModel('vertexai', 'gemini-4-hydrogen');
   assert.deepEqual(
     resolvedHydrogen.reasoning?.efforts.map((e) => e.id),
-    ['low', 'medium', 'high', 'xhigh'],
+    ['off', 'low', 'medium', 'high', 'xhigh'],
   );
   assert.equal(resolvedHydrogen.reasoning?.defaultEffort, 'high');
   const resolvedNeon = await registeredAdapter.resolveModel('vertexai', 'gemini-4-neon');
   assert.deepEqual(
     resolvedNeon.reasoning?.efforts.map((e) => e.id),
-    ['low', 'medium', 'high', 'xhigh'],
+    ['off', 'low', 'medium', 'high', 'xhigh'],
   );
   assert.equal(resolvedNeon.reasoning?.defaultEffort, 'high');
   const resolvedFlash38 = await registeredAdapter.resolveModel('vertexai', 'gemini-3.8-flash');
   assert.deepEqual(
     resolvedFlash38.reasoning?.efforts.map((e) => e.id),
-    ['low', 'medium', 'high'],
+    ['off', 'low', 'medium', 'high'],
   );
   assert.equal(resolvedFlash38.reasoning?.defaultEffort, 'medium');
   const resolvedPro31 = await registeredAdapter.resolveModel('vertexai', 'gemini-3.1-pro-preview');
   assert.deepEqual(
     resolvedPro31.reasoning?.efforts.map((e) => e.id),
-    ['low', 'medium', 'high'],
+    ['off', 'low', 'medium', 'high'],
   );
   assert.equal(resolvedPro31.reasoning?.defaultEffort, 'high');
   const resolvedPro3 = await registeredAdapter.resolveModel('vertexai', 'gemini-3-pro-preview');
   assert.deepEqual(
     resolvedPro3.reasoning?.efforts.map((e) => e.id),
-    ['low', 'high'],
+    ['off', 'low', 'high'],
   );
   const resolvedCustomG4 = await registeredAdapter.resolveModel('vertexai', 'gemini-4-custom');
   assert.deepEqual(
     resolvedCustomG4.reasoning?.efforts.map((e) => e.id),
-    ['low', 'medium', 'high'],
+    ['off', 'low', 'medium', 'high'],
   );
   const resolvedAgent = await registeredAdapter.resolveModel('vertexai', 'deep-research-preview-04-2026');
   assert.equal(resolvedAgent.reasoning, undefined);
@@ -1234,18 +1288,18 @@ test('host plugin lifecycle registers adapter, fenced HTTP routes, usage trackin
   const resolvedNano = await registeredAdapter.resolveModel('vertexai', 'gemini-nano-banana-2.1');
   assert.deepEqual(
     resolvedNano.reasoning?.efforts.map((e) => e.id),
-    ['minimal', 'medium', 'high'],
+    ['off', 'minimal', 'medium', 'high'],
   );
   assert.equal(resolvedNano.reasoning?.defaultEffort, 'medium');
   const resolvedProImg = await registeredAdapter.resolveModel('vertexai', 'gemini-3-pro-image');
   assert.deepEqual(
     resolvedProImg.reasoning?.efforts.map((e) => e.id),
-    ['high'],
+    ['off', 'high'],
   );
   const resolvedLiteImg = await registeredAdapter.resolveModel('vertexai', 'gemini-3.1-flash-lite-image');
   assert.deepEqual(
     resolvedLiteImg.reasoning?.efforts.map((e) => e.id),
-    ['minimal', 'high'],
+    ['off', 'minimal', 'high'],
   );
   assert.equal(resolvedLiteImg.reasoning?.defaultEffort, 'minimal');
 

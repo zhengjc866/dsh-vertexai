@@ -44,18 +44,20 @@
 
 | ID | 显示名称 | 协议 | 上下文 / 最大输出 | 说明 |
 | --- | --- | --- | --- | --- |
-| `gemini-4-carbon` | Gemini 4 Carbon | `auto`（Interactions） | `1,048,576` / `131,072` | 旗舰推理与复杂编程模型（`low` / `medium` / `high`，默认 `medium`） |
-| `gemini-4-argon` | Gemini 4 Argon | `auto`（Interactions） | `1,048,576` / `131,072` | 企业级长程深度分析模型（`low` / `medium` / `high`，默认 `medium`） |
-| `gemini-4-hydrogen` | Gemini 4 Hydrogen | `auto`（Interactions） | `1,048,576` / `65,536` | 高速编码与多模态 Agent 模型（`low` / `medium` / `high` / `xhigh`，默认 `high`） |
-| `gemini-4-neon` | Gemini 4 Neon | `auto`（Interactions） | `1,048,576` / `65,536` | 均衡高性能编码、推理与 Agent 模型（`low` / `medium` / `high` / `xhigh`，默认 `high`） |
-| `gemini-3.8-flash` | Gemini 3.8 Flash | `auto`（Interactions） | `1,048,576` / `65,536` | 软件工程与 Agent 主力模型（`low` / `medium` / `high`，默认 `medium`） |
-| `gemini-3.1-pro-preview` | Gemini 3.1 Pro Preview | `auto` | `1,048,576` / `65,536` | 1M 上下文推理预览版（`low` / `medium` / `high`，默认 `high`，需使用 `global` 端点） |
-| `gemini-3.1-flash-lite` | Gemini 3.1 Flash-Lite | `auto` | `1,048,576` / `65,536` | 低延迟高性价比模型（`minimal` / `low` / `medium` / `high`，默认 `minimal`） |
-| `gemini-nano-banana-2.1` | Gemini Nano Banana 2.1 (Image) | `generate-content` | `131,072` / `32,768` | Vertex AI GA 原生多模态生图与改图（`minimal` / `medium` / `high`，默认 `medium`，`1K`/`2K`/`4K`，最多 14 张参考图，`isImageModel: true`） |
-| `gemini-3-pro-image` | Gemini 3 Pro Image (Nano Banana Pro) | `generate-content` | `131,072` / `32,768` | 旗舰推理生图与精修模型（`high`，最高 `4K`，`isImageModel: true`） |
-| `gemini-3.1-flash-lite-image` | Gemini 3.1 Flash-Lite Image | `generate-content` | `131,072` / `32,768` | 快速低成本原生生图与改图模型（`minimal` / `high`，默认 `minimal`，`isImageModel: true`） |
+| `gemini-4-carbon` | Gemini 4 Carbon | `auto`（Interactions） | `1,048,576` / `131,072` | 旗舰推理与复杂编程模型（`off` / `low` / `medium` / `high`，默认 `medium`） |
+| `gemini-4-argon` | Gemini 4 Argon | `auto`（Interactions） | `1,048,576` / `131,072` | 企业级长程深度分析模型（`off` / `low` / `medium` / `high`，默认 `medium`） |
+| `gemini-4-hydrogen` | Gemini 4 Hydrogen | `auto`（Interactions） | `1,048,576` / `65,536` | 高速编码与多模态 Agent 模型（`off` / `low` / `medium` / `high` / `xhigh`，默认 `high`） |
+| `gemini-4-neon` | Gemini 4 Neon | `auto`（Interactions） | `1,048,576` / `65,536` | 均衡高性能编码、推理与 Agent 模型（`off` / `low` / `medium` / `high` / `xhigh`，默认 `high`） |
+| `gemini-3.8-flash` | Gemini 3.8 Flash | `auto`（Interactions） | `1,048,576` / `65,536` | 软件工程与 Agent 主力模型（`off` / `low` / `medium` / `high`，默认 `medium`） |
+| `gemini-3.1-pro-preview` | Gemini 3.1 Pro Preview | `auto` | `1,048,576` / `65,536` | 1M 上下文推理预览版（`off` / `low` / `medium` / `high`，默认 `high`，需使用 `global` 端点） |
+| `gemini-3.1-flash-lite` | Gemini 3.1 Flash-Lite | `auto` | `1,048,576` / `65,536` | 低延迟高性价比模型（`off` / `minimal` / `low` / `medium` / `high`，默认 `minimal`） |
+| `gemini-nano-banana-2.1` | Gemini Nano Banana 2.1 (Image) | `generate-content` | `131,072` / `32,768` | Vertex AI GA 原生多模态生图与改图（`off` / `minimal` / `medium` / `high`，默认 `medium`，`1K`/`2K`/`4K`，最多 14 张参考图，`isImageModel: true`） |
+| `gemini-3-pro-image` | Gemini 3 Pro Image (Nano Banana Pro) | `generate-content` | `131,072` / `32,768` | 旗舰推理生图与精修模型（`off` / `high`，默认 `high`，最高 `4K`，`isImageModel: true`） |
+| `gemini-3.1-flash-lite-image` | Gemini 3.1 Flash-Lite Image | `generate-content` | `131,072` / `32,768` | 快速低成本原生生图与改图模型（`off` / `minimal` / `high`，默认 `minimal`，`isImageModel: true`） |
 | `deep-research-preview-04-2026` | Gemini Deep Research (Agent) | `interactions` | `1,048,576` / `65,536` | 托管深度研究 Agent（自动开启 `background: true` 与 `store: true`） |
 | `deep-research-max-preview-04-2026` | Gemini Deep Research Max (Agent) | `interactions` | `1,048,576` / `65,536` | 最大深度研究 Agent（自动开启 `background: true` 与 `store: true`） |
+
+> **不思考（`off`）档位说明**：选择 `off` 时始终关闭思考展示（`includeThoughts: false` / `thinking_summaries: "none"`）；在支持完全关闭思考的模型上直接禁用思考（`gemini-2.5-flash` / `flash-lite` 下发 `thinkingBudget: 0`、OpenAI MaaS 省略 `reasoning_effort`、`gemini-3.1-flash-lite` / `gemini-4-carbon` / `gemini-4-argon` / `gemini-nano-banana-2.1` 在最低允许档位实测 0 思考 Token）；对于强制开启思考的 Gemini 3/4 模型，会自动显式钳制并下发 API 允许的最低 `thinking_level` / `thinkingLevel`，避免 HTTP 400 或省略参数导致回退到服务端默认 `high` 深度思考。
 
 也可以自由添加自定义 Gemini 模型、Model Garden 模型（`<publisher>/<model>`）或已部署的 Vertex Agent（`agent:<id>` 或勾选“作为 Agent 调用”）。若从旧版本升级并保留了旧设置，可在 **Vertex 配置** 中点击 **恢复最新默认列表 → 保存配置** 一键更新列表。
 
@@ -135,7 +137,7 @@ dsh plugin --profile desktop add ./dsh-vertex-0.1.6.tgz
 | `chatImage.modelId` | `"gemini-nano-banana-2.1"` | 聊天生图与工坊默认使用的生图模型 ID。 |
 | `chatImage.aspectRatio` | `"auto"` | 聊天默认生图画幅比例（`auto`、`1:1`、`16:9` 等）。 |
 | `chatImage.imageSize` | `"1K"` | 聊天默认生图分辨率（`auto`、`1K`、`2K`、`4K`）。 |
-| `chatImage.reasoningEffort` | `"medium"` | 生图模型思考深度（`minimal` / `low` / `medium` / `high`）。 |
+| `chatImage.reasoningEffort` | `"medium"` | 生图模型思考深度（`off` / `minimal` / `low` / `medium` / `high`）。 |
 | `chatImage.registerSkill` | `true` | 是否注册内置 `vertex-image-generation` Skill 到 `ctx.skills`（支持 `/vertex-image-generation`）。 |
 | `safetySettings` | `{ ...: "DEFAULT" }` | 分维度内容安全阈值（`harassment` / `hateSpeech` / `sexuallyExplicit` / `dangerousContent` / `civicIntegrity`），可选 `DEFAULT`、`OFF`、`BLOCK_NONE`、`BLOCK_ONLY_HIGH`、`BLOCK_MEDIUM_AND_ABOVE`、`BLOCK_LOW_AND_ABOVE`；自动映射为 GenerateContent/生图的 `safetySettings` 与 Interactions API 的小写 `safety_settings`。 |
 | `proxy.enabled` | `true` | 是否启用插件级代理路由。 |

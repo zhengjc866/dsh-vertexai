@@ -37,7 +37,7 @@ interface ReferenceImageDraft {
 }
 
 const MAX_REFS = 14;
-const FALLBACK_IMAGE_EFFORTS: readonly VertexReasoningEffort[] = ['minimal', 'medium', 'high'];
+const FALLBACK_IMAGE_EFFORTS: readonly VertexReasoningEffort[] = ['off', 'minimal', 'medium', 'high'];
 
 function readFileAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
