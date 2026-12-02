@@ -1,0 +1,22 @@
+# Dependencies and build outputs
+node_modules/
+lib/
+*.tgz
+*.tsbuildinfo
+coverage/
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*service-account*.json
+*credentials*.json
+*.log
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

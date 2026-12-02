@@ -1,0 +1,6 @@
+# dsh-vertex bundle patch
+# Mounted automatically when installed via `dsh plugin --profile <name> add`.
+- insert:
+    - id: vertex
+      name: dsh-vertex
+      disabled: !!js "[...ctx.loader.entries()].some((e) => e.options.name === 'dsh-vertex' && e.options.id !== 'vertex' && !e.disabled)"
