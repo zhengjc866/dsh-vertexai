@@ -245,6 +245,26 @@ export const EN_DICT = {
   chatImageReasoningLabel: 'Image Thinking Depth',
   chatImageToolBadge: 'Tool: vertex_generate_image',
   chatImageSkillBadge: 'Skill: vertex-image-generation',
+
+  sectionSafety: 'Safety Settings (safetySettings)',
+  safetySubtitle:
+    'Configure Vertex AI content harm thresholds across Gemini GenerateContent, Image Generation, and Interactions API (/interactions). Leave as Default to keep Vertex defaults, or switch to BLOCK_ONLY_HIGH / BLOCK_NONE / OFF.',
+  safetyPresetsLabel: 'Quick Presets:',
+  safetyPresetDefault: 'All Default',
+  safetyPresetOnlyHigh: 'All BLOCK_ONLY_HIGH',
+  safetyPresetBlockNone: 'All BLOCK_NONE',
+  safetyPresetOff: 'All OFF',
+  safetyHarassmentLabel: 'Harassment (HARM_CATEGORY_HARASSMENT)',
+  safetyHateSpeechLabel: 'Hate Speech (HARM_CATEGORY_HATE_SPEECH)',
+  safetySexuallyExplicitLabel: 'Sexually Explicit (HARM_CATEGORY_SEXUALLY_EXPLICIT)',
+  safetyDangerousContentLabel: 'Dangerous Content (HARM_CATEGORY_DANGEROUS_CONTENT)',
+  safetyCivicIntegrityLabel: 'Civic Integrity (HARM_CATEGORY_CIVIC_INTEGRITY)',
+  safetyOptDefault: 'DEFAULT (Vertex API Default)',
+  safetyOptOff: 'OFF (Turn off safety filter)',
+  safetyOptBlockNone: 'BLOCK_NONE (Disable auto-blocking)',
+  safetyOptOnlyHigh: 'BLOCK_ONLY_HIGH (Block high risk only)',
+  safetyOptMediumAndAbove: 'BLOCK_MEDIUM_AND_ABOVE',
+  safetyOptLowAndAbove: 'BLOCK_LOW_AND_ABOVE',
 } as const;
 
 export type VertexLocaleKey = keyof typeof EN_DICT;
@@ -487,6 +507,26 @@ export const ZH_DICT: Record<VertexLocaleKey, string> = {
   chatImageReasoningLabel: '生图思考深度',
   chatImageToolBadge: '工具: vertex_generate_image',
   chatImageSkillBadge: 'Skill: vertex-image-generation',
+
+  sectionSafety: '内容安全阈值（safetySettings）',
+  safetySubtitle:
+    '针对主要违规类别配置 Vertex AI 安全拦截阈值（同时适配 Gemini GenerateContent、生图与 Interactions API）。默认 DEFAULT 不额外下发；可调为 BLOCK_ONLY_HIGH、BLOCK_NONE 或 OFF 放宽/关闭自动拦截。',
+  safetyPresetsLabel: '一键批量设置：',
+  safetyPresetDefault: '全部默认 (DEFAULT)',
+  safetyPresetOnlyHigh: '全部仅拦截高风险 (BLOCK_ONLY_HIGH)',
+  safetyPresetBlockNone: '全部关闭拦截 (BLOCK_NONE)',
+  safetyPresetOff: '全部关闭过滤器 (OFF)',
+  safetyHarassmentLabel: '骚扰内容（HARASSMENT）',
+  safetyHateSpeechLabel: '仇恨言论（HATE_SPEECH）',
+  safetySexuallyExplicitLabel: '露骨内容（SEXUALLY_EXPLICIT）',
+  safetyDangerousContentLabel: '危险内容（DANGEROUS_CONTENT）',
+  safetyCivicIntegrityLabel: '公民诚信（CIVIC_INTEGRITY）',
+  safetyOptDefault: 'DEFAULT（跟随 Vertex 默认策略）',
+  safetyOptOff: 'OFF（完全关闭安全过滤）',
+  safetyOptBlockNone: 'BLOCK_NONE（彻底关闭自动拦截）',
+  safetyOptOnlyHigh: 'BLOCK_ONLY_HIGH（仅拦截高概率风险）',
+  safetyOptMediumAndAbove: 'BLOCK_MEDIUM_AND_ABOVE（拦截中高风险）',
+  safetyOptLowAndAbove: 'BLOCK_LOW_AND_ABOVE（拦截低中高风险）',
 };
 
 export interface LocaleServiceLike {

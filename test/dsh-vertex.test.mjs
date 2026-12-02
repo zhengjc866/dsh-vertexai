@@ -1127,11 +1127,20 @@ test('host plugin lifecycle registers adapter, fenced HTTP routes, usage trackin
   assert.equal(blockedRes.status, 401);
   rejectRequests = false;
 
-  // Save API Key secret -> verify masked in state response and NEVER plaintext leaked
+  // Save API Key secret & safetySettings -> verify masked in state response, round-tripped, and NEVER plaintext leaked
   const saveRes = await fetch(`${apiBase}/vertex/api/save`, {
     method: 'POST',
     body: JSON.stringify({
-      configPatch: { ...settingsState, location: 'us-central1' },
+      configPatch: {
+        ...settingsState,
+        location: 'us-central1',
+        safetySettings: {
+          harassment: 'BLOCK_NONE',
+          hateSpeech: 'BLOCK_ONLY_HIGH',
+          sexuallyExplicit: 'OFF',
+          dangerousContent: 'BLOCK_NONE',
+        },
+      },
       secrets: { apiKey: 'AQ.Ab8R_super_secret_12345' },
       expectedRevision: 1,
     }),
@@ -1140,8 +1149,19 @@ test('host plugin lifecycle registers adapter, fenced HTTP routes, usage trackin
   const savedPayload = await saveRes.json();
   assert.equal(savedPayload.ok, true);
   assert.equal(savedPayload.state.config.location, 'us-central1');
+  assert.deepEqual(savedPayload.state.config.safetySettings, {
+    harassment: 'BLOCK_NONE',
+    hateSpeech: 'BLOCK_ONLY_HIGH',
+    sexuallyExplicit: 'OFF',
+    dangerousContent: 'BLOCK_NONE',
+    civicIntegrity: 'DEFAULT',
+  });
   assert.equal(savedPayload.state.credentials.apiKey.configured, true);
   assert.equal(JSON.stringify(savedPayload).includes('super_secret'), false);
+
+  const stateResCheck = await fetch(`${apiBase}/vertex/api/state`);
+  const stateCheckJson = await stateResCheck.json();
+  assert.deepEqual(stateCheckJson.state.config.safetySettings, savedPayload.state.config.safetySettings);
 
   // Optimistic locking conflict check (stale expectedRevision=1 returns 409)
   const conflictRes = await fetch(`${apiBase}/vertex/api/save`, {
@@ -2423,4 +2443,129 @@ test('Interactions thought-token billing, gzip upload fallback, ledger $0 re-est
   assert.equal(savedStudioImages, 1);
   assert.equal(studioRes.images.length, 1);
   assert.equal(studioRes.thoughts, 'Sketching composition');
+});
+
+test('configurable safetySettings map cleanly across GenerateContent, Image Studio, and Interactions API', async (t) => {
+  const SAMPLE_PNG_B64 =
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+
+  const capturedImageBodies = [];
+  const upstream = await startUpstreamServer(async (req, res) => {
+    const chunks = [];
+    for await (const c of req) chunks.push(c);
+    const bodyText = Buffer.concat(chunks).toString('utf8');
+    if (req.url.includes(':generateContent')) {
+      capturedImageBodies.push(bodyText ? JSON.parse(bodyText) : {});
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          candidates: [
+            {
+              finishReason: 'STOP',
+              content: {
+                parts: [{ inlineData: { mimeType: 'image/png', data: SAMPLE_PNG_B64 } }],
+              },
+            },
+          ],
+        }),
+      );
+      return;
+    }
+    res.writeHead(404);
+    res.end('{}');
+  });
+  t.after(() => upstream.close());
+
+  // 1. DEFAULT safetySettings omits safetySettings / safety_settings completely
+  const defaultCfg = resolvePluginConfig({ project: 'p1', location: 'global' });
+  assert.deepEqual(defaultCfg.safetySettings, {
+    harassment: 'DEFAULT',
+    hateSpeech: 'DEFAULT',
+    sexuallyExplicit: 'DEFAULT',
+    dangerousContent: 'DEFAULT',
+    civicIntegrity: 'DEFAULT',
+  });
+  const baseOpts = {
+    provider: 'vertexai',
+    model: 'gemini-4-neon',
+    messages: [{ role: 'user', content: [{ type: 'text', text: 'hello' }] }],
+  };
+  const prep = await prepareRequestContext(baseOpts, defaultCfg, true, {
+    attachments: undefined,
+    resolveImageAccess: () => undefined,
+  });
+  assert.equal(buildGenerateContentPayload(baseOpts, prep, defaultCfg).safetySettings, undefined);
+  assert.equal(buildInteractionsPayload(baseOpts, prep, defaultCfg).safety_settings, undefined);
+
+  // 2. Non-default thresholds emit exact protocol formats and omit DEFAULT entries
+  const relaxedCfg = resolvePluginConfig({
+    project: 'p1',
+    location: 'global',
+    baseURL: `http://127.0.0.1:${upstream.port}/v1beta1`,
+    proxy: { enabled: false },
+    safetySettings: {
+      harassment: 'BLOCK_NONE',
+      hateSpeech: 'BLOCK_ONLY_HIGH',
+      sexuallyExplicit: 'OFF',
+      dangerousContent: 'BLOCK_NONE',
+      civicIntegrity: 'DEFAULT',
+    },
+  });
+
+  const expectedGeminiSafety = [
+    { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
+    { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+    { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'OFF' },
+    { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+  ];
+  const expectedInteractionsSafety = [
+    { type: 'harassment', threshold: 'block_none' },
+    { type: 'hate_speech', threshold: 'block_only_high' },
+    { type: 'sexually_explicit', threshold: 'off' },
+    { type: 'dangerous_content', threshold: 'block_none' },
+  ];
+
+  const gcBody = buildGenerateContentPayload(baseOpts, prep, relaxedCfg);
+  assert.deepEqual(gcBody.safetySettings, expectedGeminiSafety);
+
+  const intBody = buildInteractionsPayload(baseOpts, prep, relaxedCfg);
+  assert.deepEqual(intBody.safety_settings, expectedInteractionsSafety);
+
+  // Agent calls omit `safety_settings`
+  const agentBody = buildInteractionsPayload(
+    { ...baseOpts, model: 'deep-research-preview-04-2026' },
+    prep,
+    relaxedCfg,
+    { id: 'deep-research-preview-04-2026', isAgent: true },
+  );
+  assert.equal(agentBody.safety_settings, undefined);
+
+  // Image Studio / Chat Image transport also passes `safetySettings`
+  const transport = new ProxyTransportManager();
+  t.after(() => transport.closeAll());
+  const imgRes = await generateVertexImages({
+    config: relaxedCfg,
+    resolveAuth: async () => ({
+      method: 'api-key',
+      project: 'p1',
+      location: 'global',
+      headers: { 'x-goog-api-key': 'k' },
+      label: 'k',
+    }),
+    transport,
+    proxyPolicy: resolveProxyPolicy(relaxedCfg.proxy),
+    request: { modelId: 'gemini-nano-banana-2.1', prompt: 'dramatic battle scene' },
+    onSaveGeneratedImage: async ({ mediaType }) => ({
+      id: 'img_safety_1',
+      createdAtMs: Date.now(),
+      model: 'gemini-nano-banana-2.1',
+      prompt: 'dramatic battle scene',
+      mediaType,
+      bytes: 68,
+      fileName: 'safety.png',
+      filePath: '/tmp/safety.png',
+    }),
+  });
+  assert.equal(imgRes.ok, true);
+  assert.deepEqual(capturedImageBodies[0].safetySettings, expectedGeminiSafety);
 });

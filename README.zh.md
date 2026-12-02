@@ -137,6 +137,7 @@ dsh plugin --profile desktop add ./dsh-vertex-0.1.6.tgz
 | `chatImage.imageSize` | `"1K"` | 聊天默认生图分辨率（`auto`、`1K`、`2K`、`4K`）。 |
 | `chatImage.reasoningEffort` | `"medium"` | 生图模型思考深度（`minimal` / `low` / `medium` / `high`）。 |
 | `chatImage.registerSkill` | `true` | 是否注册内置 `vertex-image-generation` Skill 到 `ctx.skills`（支持 `/vertex-image-generation`）。 |
+| `safetySettings` | `{ ...: "DEFAULT" }` | 分维度内容安全阈值（`harassment` / `hateSpeech` / `sexuallyExplicit` / `dangerousContent` / `civicIntegrity`），可选 `DEFAULT`、`OFF`、`BLOCK_NONE`、`BLOCK_ONLY_HIGH`、`BLOCK_MEDIUM_AND_ABOVE`、`BLOCK_LOW_AND_ABOVE`；自动映射为 GenerateContent/生图的 `safetySettings` 与 Interactions API 的小写 `safety_settings`。 |
 | `proxy.enabled` | `true` | 是否启用插件级代理路由。 |
 | `proxy.url` | `""` | 代理 URL（`http://`、`https://`、`socks4://`、`socks4a://`、`socks5://`、`socks5h://`）。 |
 | `proxy.noProxy` | `""` | 逗号分隔的 `NO_PROXY` 绕过规则。 |

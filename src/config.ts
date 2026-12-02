@@ -29,6 +29,7 @@ import {
   type VertexProxyConfig,
   type VertexReasoningEffort,
   type VertexRetryPolicyConfig,
+  type VertexSafetySettingsConfig,
 } from './shared.ts';
 import { RetryPolicySchema, resolveRetryPolicy, type ResolvedRetryPolicy } from '@deepseek-ai/dsh-llm';
 import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout';
@@ -95,6 +96,23 @@ const ChatImageSchema = z.object({
   registerSkill: z.boolean().default(true),
 });
 
+const SafetyThresholdSchema = z.union([
+  z.const('DEFAULT' as const),
+  z.const('OFF' as const),
+  z.const('BLOCK_NONE' as const),
+  z.const('BLOCK_ONLY_HIGH' as const),
+  z.const('BLOCK_MEDIUM_AND_ABOVE' as const),
+  z.const('BLOCK_LOW_AND_ABOVE' as const),
+]);
+
+const SafetySettingsSchema = z.object({
+  harassment: SafetyThresholdSchema.default('DEFAULT'),
+  hateSpeech: SafetyThresholdSchema.default('DEFAULT'),
+  sexuallyExplicit: SafetyThresholdSchema.default('DEFAULT'),
+  dangerousContent: SafetyThresholdSchema.default('DEFAULT'),
+  civicIntegrity: SafetyThresholdSchema.default('DEFAULT'),
+});
+
 const ModelImageConfigSchema = z.object({
   aspectRatio: z.string(),
   imageSize: z.string(),
@@ -137,6 +155,7 @@ const RawFields = {
   proxy: ProxySchema.default({}),
   interactions: InteractionsSchema.default({}),
   chatImage: ChatImageSchema.default({}),
+  safetySettings: SafetySettingsSchema.default({}),
   models: z.array(ModelSchema),
   defaultContextWindow: z.number().step(1).min(1).default(DEFAULT_CONTEXT_WINDOW),
   defaultMaxTokens: z.number().step(1).min(1).default(DEFAULT_MAX_TOKENS),
@@ -180,6 +199,7 @@ export interface ResolvedVertexConfig {
   proxy: Required<VertexProxyConfig>;
   interactions: Required<VertexInteractionsConfig>;
   chatImage: Required<VertexChatImageConfig>;
+  safetySettings: Required<VertexSafetySettingsConfig>;
   models: VertexModelConfig[];
   defaultContextWindow: number;
   defaultMaxTokens: number;
@@ -371,6 +391,13 @@ export function resolvePluginConfig(raw: VertexPluginConfig | undefined): Resolv
       imageSize: (input.chatImage?.imageSize ?? '1K').trim() || '1K',
       reasoningEffort: input.chatImage?.reasoningEffort ?? 'medium',
       registerSkill: input.chatImage?.registerSkill ?? true,
+    },
+    safetySettings: {
+      harassment: input.safetySettings?.harassment ?? 'DEFAULT',
+      hateSpeech: input.safetySettings?.hateSpeech ?? 'DEFAULT',
+      sexuallyExplicit: input.safetySettings?.sexuallyExplicit ?? 'DEFAULT',
+      dangerousContent: input.safetySettings?.dangerousContent ?? 'DEFAULT',
+      civicIntegrity: input.safetySettings?.civicIntegrity ?? 'DEFAULT',
     },
     models: normalizeModels(input.models),
     defaultContextWindow: input.defaultContextWindow ?? DEFAULT_CONTEXT_WINDOW,

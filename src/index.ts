@@ -106,7 +106,9 @@ export {
 } from './config.ts';
 export {
   buildGenerateContentPayload,
+  buildGeminiSafetySettings,
   buildInteractionsPayload,
+  buildInteractionsSafetySettings,
   buildOpenAICompatPayload,
   prepareRequestContext,
   type PreparedRequestContext,
@@ -513,6 +515,7 @@ export function apply(ctx: Context, rawConfig: VertexPluginConfig = {}): void {
         proxy: cfg.proxy,
         interactions: cfg.interactions,
         chatImage: cfg.chatImage,
+        safetySettings: cfg.safetySettings,
         models: cfg.models,
         defaultContextWindow: cfg.defaultContextWindow,
         defaultMaxTokens: cfg.defaultMaxTokens,

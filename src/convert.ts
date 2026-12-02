@@ -37,6 +37,8 @@ import {
   type VertexImageGenerationConfig,
   type VertexModelConfig,
   type VertexReasoningEffort,
+  type VertexSafetySettingsConfig,
+  type VertexSafetyThreshold,
 } from './shared.ts';
 
 export interface ImagePreparationDeps {
@@ -513,6 +515,52 @@ export function buildGeminiGenerationConfig(params: {
   return generationConfig;
 }
 
+const SAFETY_CATEGORY_MAP: ReadonlyArray<{
+  key: keyof VertexSafetySettingsConfig;
+  geminiCategory: string;
+  interactionsType: string;
+}> = [
+  { key: 'harassment', geminiCategory: 'HARM_CATEGORY_HARASSMENT', interactionsType: 'harassment' },
+  { key: 'hateSpeech', geminiCategory: 'HARM_CATEGORY_HATE_SPEECH', interactionsType: 'hate_speech' },
+  { key: 'sexuallyExplicit', geminiCategory: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', interactionsType: 'sexually_explicit' },
+  { key: 'dangerousContent', geminiCategory: 'HARM_CATEGORY_DANGEROUS_CONTENT', interactionsType: 'dangerous_content' },
+  { key: 'civicIntegrity', geminiCategory: 'HARM_CATEGORY_CIVIC_INTEGRITY', interactionsType: 'civic_integrity' },
+];
+
+/**
+ * Convert plugin `safetySettings` into Vertex AI native GenerateContent `safetySettings` entries.
+ */
+export function buildGeminiSafetySettings(
+  safety?: VertexSafetySettingsConfig,
+): Array<{ category: string; threshold: Exclude<VertexSafetyThreshold, 'DEFAULT'> }> | undefined {
+  if (!safety) return undefined;
+  const out: Array<{ category: string; threshold: Exclude<VertexSafetyThreshold, 'DEFAULT'> }> = [];
+  for (const entry of SAFETY_CATEGORY_MAP) {
+    const val = safety[entry.key];
+    if (val && val !== 'DEFAULT') {
+      out.push({ category: entry.geminiCategory, threshold: val });
+    }
+  }
+  return out.length > 0 ? out : undefined;
+}
+
+/**
+ * Convert plugin `safetySettings` into Vertex Agent Platform Interactions API `safety_settings` entries.
+ */
+export function buildInteractionsSafetySettings(
+  safety?: VertexSafetySettingsConfig,
+): Array<{ type: string; threshold: string }> | undefined {
+  if (!safety) return undefined;
+  const out: Array<{ type: string; threshold: string }> = [];
+  for (const entry of SAFETY_CATEGORY_MAP) {
+    const val = safety[entry.key];
+    if (val && val !== 'DEFAULT') {
+      out.push({ type: entry.interactionsType, threshold: val.toLowerCase() });
+    }
+  }
+  return out.length > 0 ? out : undefined;
+}
+
 /**
  * Build request body for Vertex AI native `:streamGenerateContent` / `:generateContent`.
  */
@@ -657,6 +705,7 @@ export function buildGenerateContentPayload(
   }
 
   const tools = activeToolsOf(options);
+  const safetySettings = buildGeminiSafetySettings(config.safetySettings);
   const generationConfig = buildGeminiGenerationConfig({
     modelId: options.model,
     config,
@@ -685,6 +734,7 @@ export function buildGenerateContentPayload(
           ],
         }
       : {}),
+    ...(safetySettings ? { safetySettings } : {}),
     ...(Object.keys(generationConfig).length > 0 ? { generationConfig } : {}),
   };
 }
@@ -938,6 +988,7 @@ export function buildInteractionsPayload(
   }
 
   const tools = activeToolsOf(options);
+  const safetySettings = buildInteractionsSafetySettings(config.safetySettings);
   const effort = resolveEffectiveReasoningEffort(options, config, modelConfig);
   const isImageModel = isImageGenerationModel(options.model, modelConfig);
   const isNanoBanana = options.model.toLowerCase().includes('gemini-nano-banana');
@@ -974,6 +1025,7 @@ export function buildInteractionsPayload(
           })),
         }
       : {}),
+    ...(safetySettings ? { safety_settings: safetySettings } : {}),
     generation_config: generationConfig,
     store: config.interactions.store,
     stream: true,

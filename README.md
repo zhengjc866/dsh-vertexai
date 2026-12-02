@@ -137,6 +137,7 @@ All settings are defined with `@deepseek-ai/schemastery` `.volatile()` fields in
 | `chatImage.imageSize` | `"1K"` | Default resolution tier for chat image generation (`"auto"`, `"1K"`, `"2K"`, `"4K"`). |
 | `chatImage.reasoningEffort` | `"medium"` | Thinking depth for chat image generation (`"minimal"`, `"low"`, `"medium"`, `"high"`). |
 | `chatImage.registerSkill` | `true` | Register the built-in `vertex-image-generation` skill into `ctx.skills` (supports `/vertex-image-generation`). |
+| `safetySettings` | `{ ...: "DEFAULT" }` | Per-category harm thresholds (`harassment`, `hateSpeech`, `sexuallyExplicit`, `dangerousContent`, `civicIntegrity`): `DEFAULT`, `OFF`, `BLOCK_NONE`, `BLOCK_ONLY_HIGH`, `BLOCK_MEDIUM_AND_ABOVE`, `BLOCK_LOW_AND_ABOVE`. Sent as `safetySettings` on GenerateContent/Image and lowercase `safety_settings` (`type` + `threshold`) on Interactions API. |
 | `proxy.enabled` | `true` | Enable isolated per-plugin proxy routing when a proxy URL or env proxy is resolved. |
 | `proxy.url` | `""` | Proxy URL (`http://`, `https://`, `socks4://`, `socks4a://`, `socks5://`, `socks5h://`). |
 | `proxy.noProxy` | `""` | Comma-separated host/domain bypass rules (`NO_PROXY` format). |

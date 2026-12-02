@@ -37,6 +37,36 @@ export const VERTEX_SELECTABLE_THINKING_LEVELS: readonly VertexReasoningEffort[]
   'xhigh',
 ];
 
+export type VertexSafetyThreshold =
+  | 'DEFAULT'
+  | 'OFF'
+  | 'BLOCK_NONE'
+  | 'BLOCK_ONLY_HIGH'
+  | 'BLOCK_MEDIUM_AND_ABOVE'
+  | 'BLOCK_LOW_AND_ABOVE';
+
+export const VERTEX_SAFETY_THRESHOLDS: readonly VertexSafetyThreshold[] = [
+  'DEFAULT',
+  'OFF',
+  'BLOCK_NONE',
+  'BLOCK_ONLY_HIGH',
+  'BLOCK_MEDIUM_AND_ABOVE',
+  'BLOCK_LOW_AND_ABOVE',
+];
+
+export interface VertexSafetySettingsConfig {
+  /** Harassment harm block threshold. */
+  harassment?: VertexSafetyThreshold;
+  /** Hate speech harm block threshold. */
+  hateSpeech?: VertexSafetyThreshold;
+  /** Sexually explicit harm block threshold. */
+  sexuallyExplicit?: VertexSafetyThreshold;
+  /** Dangerous content harm block threshold. */
+  dangerousContent?: VertexSafetyThreshold;
+  /** Civic integrity harm block threshold. */
+  civicIntegrity?: VertexSafetyThreshold;
+}
+
 export const VERTEX_ASPECT_RATIOS: readonly string[] = [
   'auto',
   '1:1',
@@ -200,6 +230,7 @@ export interface VertexPluginConfig {
   proxy?: VertexProxyConfig;
   interactions?: VertexInteractionsConfig;
   chatImage?: VertexChatImageConfig;
+  safetySettings?: VertexSafetySettingsConfig;
   models?: VertexModelConfig[];
   defaultContextWindow?: number;
   defaultMaxTokens?: number;
@@ -260,6 +291,7 @@ export interface VertexUiStateResponse {
     proxy: Required<VertexProxyConfig>;
     interactions: Required<VertexInteractionsConfig>;
     chatImage: Required<VertexChatImageConfig>;
+    safetySettings: Required<VertexSafetySettingsConfig>;
     models: VertexModelConfig[];
     retryPolicy: Required<VertexRetryPolicyConfig>;
   };

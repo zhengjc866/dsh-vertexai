@@ -37,6 +37,7 @@ import type { ResolvedVertexAuth } from './auth.ts';
 import type { ResolvedVertexConfig } from './config.ts';
 import {
   buildGeminiGenerationConfig,
+  buildGeminiSafetySettings,
   buildGenerateContentPayload,
   buildInteractionsPayload,
   buildOpenAICompatPayload,
@@ -2013,6 +2014,8 @@ export async function generateVertexImages(params: {
   const timeout = setTimeout(() => controller.abort('VERTEX_IMAGE_TIMEOUT'), Math.max(60_000, params.config.streamIdleTimeoutMs));
   const combinedSignal = params.signal ? AbortSignal.any([params.signal, controller.signal]) : controller.signal;
 
+  const safetySettings = buildGeminiSafetySettings(params.config.safetySettings);
+
   try {
     const resp = await params.transport.fetch(
       endpoint,
@@ -2024,6 +2027,7 @@ export async function generateVertexImages(params: {
         },
         body: JSON.stringify({
           contents: [{ role: 'user', parts }],
+          ...(safetySettings ? { safetySettings } : {}),
           generationConfig,
         }),
         signal: combinedSignal,

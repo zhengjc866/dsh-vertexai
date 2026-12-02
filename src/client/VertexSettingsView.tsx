@@ -12,6 +12,7 @@ import {
   VERTEX_ASPECT_RATIOS,
   VERTEX_IMAGE_SIZES,
   VERTEX_REGIONS,
+  VERTEX_SAFETY_THRESHOLDS,
   VERTEX_SELECTABLE_THINKING_LEVELS,
   type CredentialStatusSummary,
   type VertexApiMode,
@@ -19,6 +20,7 @@ import {
   type VertexAuthMode,
   type VertexModelConfig,
   type VertexReasoningEffort,
+  type VertexSafetyThreshold,
   type VertexTestResponse,
   type VertexUiStateResponse,
 } from '../shared.js';
@@ -1259,6 +1261,84 @@ export function VertexSettingsView({ lang }: VertexSettingsViewProps) {
               ))}
             </select>
           </div>
+        </div>
+      </section>
+
+      {/* Card 5.5: Safety Settings (safetySettings) */}
+      <section className="dvx-card">
+        <h3 className="dvx-card-title">{t('sectionSafety')}</h3>
+        <p className="dvx-subtitle">{t('safetySubtitle')}</p>
+
+        <div className="dvx-chip-row">
+          <span className="dvx-hint">{t('safetyPresetsLabel')}</span>
+          {(
+            [
+              { threshold: 'DEFAULT', labelKey: 'safetyPresetDefault' },
+              { threshold: 'BLOCK_ONLY_HIGH', labelKey: 'safetyPresetOnlyHigh' },
+              { threshold: 'BLOCK_NONE', labelKey: 'safetyPresetBlockNone' },
+              { threshold: 'OFF', labelKey: 'safetyPresetOff' },
+            ] as const
+          ).map((preset) => (
+            <button
+              key={preset.threshold}
+              type="button"
+              className="dvx-btn small"
+              onClick={() => {
+                setDraft((prev) =>
+                  prev
+                    ? {
+                        ...prev,
+                        safetyHarassment: preset.threshold,
+                        safetyHateSpeech: preset.threshold,
+                        safetySexuallyExplicit: preset.threshold,
+                        safetyDangerousContent: preset.threshold,
+                        safetyCivicIntegrity: preset.threshold,
+                      }
+                    : prev,
+                );
+                setNoticeMsg(null);
+              }}
+            >
+              {t(preset.labelKey)}
+            </button>
+          ))}
+        </div>
+
+        <div className="dvx-grid-2">
+          {(
+            [
+              { field: 'safetyHarassment', labelKey: 'safetyHarassmentLabel' },
+              { field: 'safetyHateSpeech', labelKey: 'safetyHateSpeechLabel' },
+              { field: 'safetySexuallyExplicit', labelKey: 'safetySexuallyExplicitLabel' },
+              { field: 'safetyDangerousContent', labelKey: 'safetyDangerousContentLabel' },
+              { field: 'safetyCivicIntegrity', labelKey: 'safetyCivicIntegrityLabel' },
+            ] as const
+          ).map((item) => {
+            const thresholdLabelKey: Record<VertexSafetyThreshold, VertexLocaleKey> = {
+              DEFAULT: 'safetyOptDefault',
+              OFF: 'safetyOptOff',
+              BLOCK_NONE: 'safetyOptBlockNone',
+              BLOCK_ONLY_HIGH: 'safetyOptOnlyHigh',
+              BLOCK_MEDIUM_AND_ABOVE: 'safetyOptMediumAndAbove',
+              BLOCK_LOW_AND_ABOVE: 'safetyOptLowAndAbove',
+            };
+            return (
+              <div key={item.field} className="dvx-field">
+                <label className="dvx-label">{t(item.labelKey)}</label>
+                <select
+                  className="dvx-select"
+                  value={draft[item.field]}
+                  onChange={(e) => updateDraft(item.field, e.target.value as VertexSafetyThreshold)}
+                >
+                  {VERTEX_SAFETY_THRESHOLDS.map((th) => (
+                    <option key={th} value={th}>
+                      {t(thresholdLabelKey[th])}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            );
+          })}
         </div>
       </section>
 

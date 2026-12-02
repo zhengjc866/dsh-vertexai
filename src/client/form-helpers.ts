@@ -13,6 +13,7 @@ import {
   type VertexModelConfig,
   type VertexPluginConfig,
   type VertexReasoningEffort,
+  type VertexSafetyThreshold,
   type VertexUiStateResponse,
 } from '../shared.js';
 import type { DraftSecretPayload, SecretPatchPayload } from './api.js';
@@ -45,6 +46,11 @@ export interface VertexFormDraft {
   chatImageSize: string;
   chatImageReasoningEffort: VertexReasoningEffort;
   chatImageRegisterSkill: boolean;
+  safetyHarassment: VertexSafetyThreshold;
+  safetyHateSpeech: VertexSafetyThreshold;
+  safetySexuallyExplicit: VertexSafetyThreshold;
+  safetyDangerousContent: VertexSafetyThreshold;
+  safetyCivicIntegrity: VertexSafetyThreshold;
   reasoningEffort: VertexReasoningEffort;
   defaultContextWindow: number;
   defaultMaxTokens: number;
@@ -136,6 +142,11 @@ export function draftFromUiState(state: VertexUiStateResponse): VertexFormDraft 
     chatImageSize: cfg.chatImage?.imageSize || '1K',
     chatImageReasoningEffort: cfg.chatImage?.reasoningEffort || 'medium',
     chatImageRegisterSkill: cfg.chatImage?.registerSkill !== false,
+    safetyHarassment: cfg.safetySettings?.harassment || 'DEFAULT',
+    safetyHateSpeech: cfg.safetySettings?.hateSpeech || 'DEFAULT',
+    safetySexuallyExplicit: cfg.safetySettings?.sexuallyExplicit || 'DEFAULT',
+    safetyDangerousContent: cfg.safetySettings?.dangerousContent || 'DEFAULT',
+    safetyCivicIntegrity: cfg.safetySettings?.civicIntegrity || 'DEFAULT',
     reasoningEffort: cfg.reasoningEffort || 'medium',
     defaultContextWindow: cfg.defaultContextWindow,
     defaultMaxTokens: cfg.defaultMaxTokens,
@@ -242,6 +253,13 @@ export function buildConfigPatch(draft: VertexFormDraft): { patch?: VertexPlugin
         imageSize: draft.chatImageSize.trim() || '1K',
         reasoningEffort: draft.chatImageReasoningEffort,
         registerSkill: draft.chatImageRegisterSkill,
+      },
+      safetySettings: {
+        harassment: draft.safetyHarassment,
+        hateSpeech: draft.safetyHateSpeech,
+        sexuallyExplicit: draft.safetySexuallyExplicit,
+        dangerousContent: draft.safetyDangerousContent,
+        civicIntegrity: draft.safetyCivicIntegrity,
       },
       models: sanitizedModels,
       defaultContextWindow: Number(draft.defaultContextWindow) || 1048576,
