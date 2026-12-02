@@ -285,7 +285,7 @@ test('config & Schemastery volatile unwrapping resolves defaults and validates i
   assert.ok(resolved.models.some((m) => m.id === 'gemini-4-carbon'));
   assert.ok(resolved.models.some((m) => m.id === 'gemini-4-neon'));
   assert.ok(resolved.models.some((m) => m.id === 'gemini-3.8-flash'));
-  assert.ok(resolved.models.some((m) => m.id === 'deepseek-ai/deepseek-v4.1-flash-maas'));
+  assert.ok(!resolved.models.some((m) => m.id === 'deepseek-ai/deepseek-v4.1-flash-maas'));
   assert.ok(resolved.models.some((m) => m.id === 'deep-research-preview-04-2026' && m.isAgent));
   assert.ok(resolved.models.some((m) => m.id === 'deep-research-max-preview-04-2026' && m.isAgent));
   assert.ok(!resolved.models.some((m) => m.id === 'gemini-2.5-pro' || m.id === 'deepseek-ai/deepseek-v3.2-maas'));

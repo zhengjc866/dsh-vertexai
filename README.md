@@ -54,7 +54,6 @@
 | `gemini-nano-banana-2.1` | Gemini Nano Banana 2.1 (Image) | `generate-content` | `131,072` / `32,768` | Native GA multimodal image generation & editing (`minimal` / `medium` / `high`; default `medium`, `1K`/`2K`/`4K`, up to 14 refs, `isImageModel: true`) |
 | `gemini-3-pro-image` | Gemini 3 Pro Image (Nano Banana Pro) | `generate-content` | `131,072` / `32,768` | Flagship reasoning studio image generation & editing (`high`; up to `4K`, `isImageModel: true`) |
 | `gemini-3.1-flash-lite-image` | Gemini 3.1 Flash-Lite Image | `generate-content` | `131,072` / `32,768` | Fast, cost-efficient native image generation & editing (`minimal` / `high`; default `minimal`, `isImageModel: true`) |
-| `deepseek-ai/deepseek-v4.1-flash-maas` | DeepSeek V4.1 Flash (Vertex MaaS) | `openapi` | `1,048,576` / `65,536` | Multimodal Model Garden MoE (`off` / `low` / `medium` / `high`; default `high`) |
 | `deep-research-preview-04-2026` | Gemini Deep Research (Agent) | `interactions` | `1,048,576` / `65,536` | Managed agent (`isAgent: true`, `background: true`, `store: true`) |
 | `deep-research-max-preview-04-2026` | Gemini Deep Research Max (Agent) | `interactions` | `1,048,576` / `65,536` | Maximum-depth research agent (`isAgent: true`, `background: true`, `store: true`) |
 

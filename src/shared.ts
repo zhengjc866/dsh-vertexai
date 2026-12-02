@@ -430,18 +430,6 @@ export const DEFAULT_VERTEX_MODELS: readonly VertexModelConfig[] = [
     defaultReasoningEffort: 'minimal',
   },
   {
-    id: 'deepseek-ai/deepseek-v4.1-flash-maas',
-    name: 'DeepSeek V4.1 Flash (Vertex MaaS)',
-    description: 'Managed DeepSeek V4.1 multimodal MoE via Vertex Model Garden OpenAI-compatible API',
-    apiMode: 'openapi',
-    contextWindow: 1048576,
-    maxTokens: 65536,
-    input: ['text', 'image'],
-    reasoning: true,
-    reasoningEfforts: ['off', 'low', 'medium', 'high'],
-    defaultReasoningEffort: 'high',
-  },
-  {
     id: 'deep-research-preview-04-2026',
     name: 'Gemini Deep Research (Agent)',
     description: 'Managed Gemini Deep Research agent via Agent Platform Interactions API (background: true)',

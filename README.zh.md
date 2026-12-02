@@ -54,7 +54,6 @@
 | `gemini-nano-banana-2.1` | Gemini Nano Banana 2.1 (Image) | `generate-content` | `131,072` / `32,768` | Vertex AI GA 原生多模态生图与改图（`minimal` / `medium` / `high`，默认 `medium`，`1K`/`2K`/`4K`，最多 14 张参考图，`isImageModel: true`） |
 | `gemini-3-pro-image` | Gemini 3 Pro Image (Nano Banana Pro) | `generate-content` | `131,072` / `32,768` | 旗舰推理生图与精修模型（`high`，最高 `4K`，`isImageModel: true`） |
 | `gemini-3.1-flash-lite-image` | Gemini 3.1 Flash-Lite Image | `generate-content` | `131,072` / `32,768` | 快速低成本原生生图与改图模型（`minimal` / `high`，默认 `minimal`，`isImageModel: true`） |
-| `deepseek-ai/deepseek-v4.1-flash-maas` | DeepSeek V4.1 Flash (Vertex MaaS) | `openapi` | `1,048,576` / `65,536` | Model Garden 多模态 MoE 模型（`off` / `low` / `medium` / `high`，默认 `high`） |
 | `deep-research-preview-04-2026` | Gemini Deep Research (Agent) | `interactions` | `1,048,576` / `65,536` | 托管深度研究 Agent（自动开启 `background: true` 与 `store: true`） |
 | `deep-research-max-preview-04-2026` | Gemini Deep Research Max (Agent) | `interactions` | `1,048,576` / `65,536` | 最大深度研究 Agent（自动开启 `background: true` 与 `store: true`） |
 
