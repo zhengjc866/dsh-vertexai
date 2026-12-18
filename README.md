@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-green.svg)](https://nodejs.org/)
-[![DSH Plugin](https://img.shields.io/badge/DSH-0.2.x-6366f1.svg)](package.json)
+[![DSH Plugin](https://img.shields.io/badge/DSH-0.2.x%20%7C%200.3.x-6366f1.svg)](package.json)
 
 **dsh-vertex** is a provider plugin for **DeepSeek Harness (`dsh`)** that connects DSH to **Google Cloud Vertex AI**, the **Gemini Enterprise Agent Platform API**, and **Vertex Model Garden MaaS** (`aiplatform.googleapis.com`), with isolated per-plugin proxy routing and dedicated DSH Web/Desktop configuration and usage analytics pages.
 

@@ -28,7 +28,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.0-rc.1 <0.3.0-0"
+    "dsh": ">=0.2.0-rc.1 <0.4.0-0"
   },
   "dsh": {
     "bundle": {
@@ -57,7 +57,7 @@
       "web"
     ],
     "compatibility": {
-      "dsh": ">=0.2.0-rc.1 <0.3.0-0",
+      "dsh": ">=0.2.0-rc.1 <0.4.0-0",
       "node": ">=20"
     }
   },
@@ -88,16 +88,16 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.2 <5.0.0",
-    "@deepseek-ai/dsh-atomic-write": ">=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-0 <0.3.0-0 || >=0.2.2-0 <0.3.0-0",
-    "@deepseek-ai/dsh-attachment": ">=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-0 <0.3.0-0 || >=0.2.2-0 <0.3.0-0",
-    "@deepseek-ai/dsh-brand": ">=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-0 <0.3.0-0 || >=0.2.2-0 <0.3.0-0",
-    "@deepseek-ai/dsh-credentials": ">=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-0 <0.3.0-0 || >=0.2.2-0 <0.3.0-0",
-    "@deepseek-ai/dsh-home-paths": ">=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-0 <0.3.0-0 || >=0.2.2-0 <0.3.0-0",
-    "@deepseek-ai/dsh-launch-environment": ">=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-0 <0.3.0-0 || >=0.2.2-0 <0.3.0-0",
-    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-0 <0.3.0-0 || >=0.2.2-0 <0.3.0-0",
-    "@deepseek-ai/dsh-skill": ">=0.1.5-rc.2 <0.3.0-0 || >=0.2.0-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-timeout": ">=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-0 <0.3.0-0 || >=0.2.2-0 <0.3.0-0",
-    "@deepseek-ai/dsh-tools": ">=0.1.5-rc.2 <0.3.0-0 || >=0.2.0-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-atomic-write": ">=0.2.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-attachment": ">=0.2.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-brand": ">=0.2.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-credentials": ">=0.2.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-home-paths": ">=0.2.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-launch-environment": ">=0.2.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-skill": ">=0.1.5-rc.2 <0.4.0-0",
+    "@deepseek-ai/dsh-timeout": ">=0.2.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.1.5-rc.2 <0.4.0-0",
     "@deepseek-ai/schemastery": ">=3.18.0 <4.0.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"

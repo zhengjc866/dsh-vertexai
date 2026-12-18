@@ -22,7 +22,7 @@ import {
   isCredentialRefName,
   type CredentialProvider,
 } from '@deepseek-ai/dsh-credentials';
-import { assertUsableApiKey, LlmError } from '@deepseek-ai/dsh-llm';
+import { LlmError } from '@deepseek-ai/dsh-llm';
 import type { ResolvedVertexConfig } from './config.ts';
 import type { ProxyTransportManager, ResolvedProxyPolicy } from './proxy.ts';
 import type { VertexEnvDetection } from './shared.ts';
@@ -30,6 +30,28 @@ import type { VertexEnvDetection } from './shared.ts';
 const CLOUD_PLATFORM_SCOPE = 'https://www.googleapis.com/auth/cloud-platform';
 const DEFAULT_TOKEN_URI = 'https://oauth2.googleapis.com/token';
 const TOKEN_REFRESH_MARGIN_MS = 60_000;
+const LEGAL_API_KEY_PATTERN = /^[\x21-\x7E]+$/;
+
+/**
+ * Validate a raw API key / bearer token for HTTP header transport across both DSH 0.2.x and 0.3.x
+ * (`assertUsableApiKey` was removed from `@deepseek-ai/dsh-llm` in DSH 0.3.0).
+ */
+function assertUsableApiKey(raw: string, pkg: string, ref: string): string {
+  const value = raw.trim();
+  if (value.length === 0) {
+    throw new LlmError(
+      `${pkg}: the API key resolved from ${ref} is blank; set ${ref} to the raw key or export it in the launching environment`,
+      'INVALID_CREDENTIAL',
+    );
+  }
+  if (!LEGAL_API_KEY_PATTERN.test(value)) {
+    throw new LlmError(
+      `${pkg}: the API key resolved from ${ref} contains characters no HTTP header can carry; set ${ref} to the raw key alone`,
+      'INVALID_CREDENTIAL',
+    );
+  }
+  return value;
+}
 
 export interface ServiceAccountJson {
   type?: string;

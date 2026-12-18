@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-green.svg)](https://nodejs.org/)
-[![DSH Plugin](https://img.shields.io/badge/DSH-0.2.x-6366f1.svg)](package.json)
+[![DSH Plugin](https://img.shields.io/badge/DSH-0.2.x%20%7C%200.3.x-6366f1.svg)](package.json)
 
 **dsh-vertex** 是为 **DeepSeek Harness (`dsh`)** 编写的 **Google Cloud Vertex AI**、**Gemini Enterprise Agent Platform API** 与 **Vertex Model Garden MaaS**（`aiplatform.googleapis.com`）Provider 插件，内置插件级网络代理隔离与原生 DSH Web/Desktop 配置及用量统计界面。
 
