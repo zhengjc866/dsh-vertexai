@@ -47,13 +47,12 @@ import {
   registerVertexImageSkillScope,
 } from './chat-image-tool.ts';
 import {
-  Config,
   readPlainPluginConfig,
   resolvePluginConfig,
   type ResolvedVertexConfig,
 } from './config.ts';
 import { VertexLlmAdapter } from './adapter.ts';
-import { VertexImageStore, normalizeGeneratedMediaType } from './images.ts';
+import { VertexImageStore } from './images.ts';
 import { ProxyTransportManager, resolveProxyPolicy } from './proxy.ts';
 import {
   DEFAULT_VERTEX_MODELS,
@@ -71,7 +70,7 @@ import {
   discoverVertexModels,
   runConnectionTest,
 } from './transports.ts';
-import { VertexUsageLedger, localDayKey, type RecordVertexUsageInput } from './usage.ts';
+import { VertexUsageLedger } from './usage.ts';
 
 export { VertexLlmAdapter } from './adapter.ts';
 export {

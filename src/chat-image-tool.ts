@@ -27,7 +27,6 @@ import {
   VERTEX_CHAT_IMAGE_TOOL_NAME,
   VERTEX_IMAGE_SIZES,
   VERTEX_IMAGE_SKILL_NAME,
-  type VertexGeneratedImageRecord,
   type VertexGenerateImageRequest,
   type VertexGenerateImageResponse,
   type VertexReasoningEffort,

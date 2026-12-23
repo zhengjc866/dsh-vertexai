@@ -182,6 +182,7 @@ dsh plugin --profile desktop add ./dsh-vertex-0.1.6.tgz
 ├── test/
 │   └── dsh-vertex.test.mjs      # 单元与端到端集成测试（node:test）
 ├── cordis.patch.yml
+├── AGENTS.md                    # 开发者与 AI Agent 交接指南（架构、协议约束与排错）
 ├── AGENT_INSTALL.md             # AI Agent 自动安装与校验指南
 ├── package.json
 ├── tsconfig.json

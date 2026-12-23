@@ -182,6 +182,7 @@ All settings are defined with `@deepseek-ai/schemastery` `.volatile()` fields in
 ├── test/
 │   └── dsh-vertex.test.mjs      # Unit & integration tests (node:test)
 ├── cordis.patch.yml             # DSH bundle patch entry
+├── AGENTS.md                    # Developer & AI agent handoff guide (architecture & invariants)
 ├── AGENT_INSTALL.md             # AI agent auto-installation & verification runbook
 ├── package.json
 ├── tsconfig.json

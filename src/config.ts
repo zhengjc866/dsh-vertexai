@@ -28,7 +28,6 @@ import {
   type VertexPluginConfig,
   type VertexProxyConfig,
   type VertexReasoningEffort,
-  type VertexRetryPolicyConfig,
   type VertexSafetySettingsConfig,
 } from './shared.ts';
 import { RetryPolicySchema, resolveRetryPolicy, type ResolvedRetryPolicy } from '@deepseek-ai/dsh-llm';
